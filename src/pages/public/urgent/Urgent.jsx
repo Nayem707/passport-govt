@@ -1,0 +1,231 @@
+import { Link } from "react-router";
+import {
+  ArrowRightIcon,
+  BoltIcon,
+  ClipboardDocumentCheckIcon,
+  DocumentTextIcon,
+  ExclamationTriangleIcon,
+} from "@heroicons/react/24/outline";
+import { CheckIcon } from "@heroicons/react/20/solid";
+import { useChecklist } from "../../../hooks/useChecklist";
+import PageHero from "../shared/PageHero.jsx";
+import PageBreadcrumb from "../../../components/ui/PageBreadcrumb.jsx";
+
+const checklistItems = [
+  "জরুরি সেবা আপনার প্রকৃত সময়-সংবেদনশীল প্রয়োজনের জন্য উপযুক্ত",
+  "অফিশিয়াল পোর্টালে জরুরি ফি ও সম্ভাব্য ডেলিভারি সময় যাচাই করুন",
+  "প্রয়োজনীয় কাগজপত্র ও জরুরি সেবার রসিদ প্রস্তুত রাখুন",
+  "বায়োমেট্রিক অ্যাপয়েন্টমেন্টের তারিখ ও সময় নিশ্চিত করুন",
+];
+
+const notices = [
+  [
+    "হালনাগাদ ফি ও সময় জেনে নিন",
+    "জরুরি সেবার ফি, প্রাপ্যতা ও সম্ভাব্য ডেলিভারির সময় বদলাতে পারে। সরকারি পোর্টালে সর্বশেষ তথ্য যাচাই করুন।",
+  ],
+  [
+    "অ্যাপয়েন্টমেন্টের জন্য প্রস্তুত হন",
+    "বায়োমেট্রিক অ্যাপয়েন্টমেন্টে প্রয়োজনীয় কাগজপত্র ও রসিদ সঙ্গে আনুন।",
+  ],
+  [
+    "শুধু সরকারি মাধ্যম ব্যবহার করুন",
+    "epassport.gov.bd-এর মাধ্যমে আবেদন করুন; দালাল ও অনানুষ্ঠানিক ওয়েবসাইট এড়িয়ে চলুন।",
+  ],
+];
+
+export default function Urgent() {
+  const {
+    checkedItems,
+    toggle: toggleChecklistItem,
+    completedCount,
+    progressPercent,
+  } = useChecklist(checklistItems);
+
+  return (
+    <main>
+      <PageHero
+        eyebrow="জরুরি সেবা"
+        title="জরুরি পাসপোর্টের আবেদন"
+        description="দ্রুত পাসপোর্ট প্রয়োজন? জরুরি সেবার নির্দেশনা দেখে সরকারি পোর্টালে আবেদন করুন।"
+        // imageSrc="/images/passport-urgent-header.png"
+        // imageAlt="জরুরি ই-পাসপোর্ট প্রক্রিয়াকরণ ও ডেলিভারি"
+      />
+      <section className="relative overflow-hidden">
+        <div className="relative mx-auto max-w-7xl px-4 py-8 sm:py-20">
+          <PageBreadcrumb current="জরুরি সেবা" />
+          {/* <div className="mx-auto max-w-2xl text-center">
+            <span className="border-brand-200 text-brand-700 inline-flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-1 text-xs font-semibold tracking-wide shadow-sm">
+              <BoltIcon className="h-3.5 w-3.5" aria-hidden="true" />
+              জরুরি সেবা নির্দেশনা
+            </span>
+            <h2 className="text-ink-900 mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              জরুরি সেবার আগে যা জানা প্রয়োজন
+            </h2>
+            <p className="text-ink-600 mt-3 text-base leading-relaxed">
+              জরুরি সেবা কেবল প্রকৃত সময়-সংবেদনশীল প্রয়োজনের জন্য। নিচের নির্দেশনাগুলো
+              দেখে অফিসিয়াল পোর্টালে বিস্তারিত যাচাই করুন।
+            </p>
+          </div> */}
+
+          <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+            <div className="border-ink-100 relative flex flex-col justify-between overflow-hidden rounded-3xl border bg-white p-7 shadow-sm sm:p-8">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-start gap-3.5">
+                  <span className="bg-brand-50 text-brand-700 ring-brand-100 grid h-12 w-12 shrink-0 place-items-center rounded-2xl ring-1">
+                    <BoltIcon className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-brand-700 text-xs font-semibold tracking-wide">
+                      আবেদনের পূর্বপ্রস্তুতি
+                    </p>
+                    <h3 className="text-ink-900 mt-0.5 text-xl font-extrabold">
+                      প্রয়োজনীয় কাগজপত্র সংগ্রহে রাখুন
+                    </h3>
+                  </div>
+                </div>
+
+                {/* Progress Badge */}
+                <span className="bg-brand-50 text-brand-700 ring-brand-200/80 shrink-0 rounded-full px-3 py-1 text-xs font-bold ring-1">
+                  {completedCount}/{checklistItems.length} প্রস্তুত
+                </span>
+              </div>
+
+              <div className="mt-5">
+                <div className="bg-ink-100 h-2 w-full overflow-hidden rounded-full">
+                  <div
+                    className="bg-brand-600 h-full rounded-full transition-all duration-300"
+                    style={{ width: `${progressPercent}%` }}
+                  />
+                </div>
+                <p className="text-ink-500 mt-2 text-xs">
+                  প্রস্তুতির তালিকা থেকে সম্পন্ন বিষয়গুলোতে টিক দিন। সর্বশেষ ফি, সময় ও
+                  শর্ত অফিসিয়াল পোর্টালে যাচাই করুন।
+                </p>
+              </div>
+
+              <ul className="mt-5 space-y-2.5">
+                {checklistItems.map((item) => {
+                  const isChecked = Boolean(checkedItems[item]);
+                  return (
+                    <li key={item}>
+                      <button
+                        type="button"
+                        onClick={() => toggleChecklistItem(item)}
+                        aria-pressed={isChecked}
+                        className={`flex w-full cursor-pointer items-center gap-3 rounded-2xl border px-3.5 py-3 text-left text-sm transition-all ${
+                          isChecked
+                            ? "border-brand-200 bg-brand-50/70 text-ink-900"
+                            : "border-ink-100 bg-ink-50/40 text-ink-700 hover:border-brand-200 hover:bg-brand-50/40"
+                        }`}
+                      >
+                        <span
+                          className={`grid h-5 w-5 shrink-0 place-items-center rounded-full transition-colors ${
+                            isChecked
+                              ? "bg-brand-600 text-white"
+                              : "border-ink-300 border bg-white text-transparent"
+                          }`}
+                        >
+                          <CheckIcon
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                        </span>
+                        <span
+                          className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors ${
+                            isChecked
+                              ? "bg-brand-100 text-brand-700"
+                              : "text-ink-500 ring-ink-200/70 bg-white ring-1 ring-amber-100"
+                          }`}
+                        >
+                          <DocumentTextIcon
+                            className="h-4 w-4"
+                            aria-hidden="true"
+                          />
+                        </span>
+                        <span className="flex-1 leading-snug font-medium">
+                          {item}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="border-ink-100 mt-6 border-t pt-4">
+                <Link
+                  to="/login"
+                  className="group/link text-brand-700 hover:text-brand-800 inline-flex items-center gap-2 text-sm font-semibold transition-colors"
+                >
+                  <span>জরুরি পাসপোর্টের জন্য আবেদন করুন</span>
+                  <ArrowRightIcon
+                    className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
+            </div>
+
+            <div className="bg-ink-900/60 relative flex flex-col justify-between overflow-hidden rounded-3xl p-7 text-white shadow-sm sm:p-8">
+              <div
+                aria-hidden="true"
+                className="bg-brand-500/20 pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full blur-3xl"
+              />
+              {/* <div className="from-brand-400 via-brand-500 to-brand-600 absolute inset-x-0 top-0 h-1 bg-gradient-to-r" /> */}
+
+              <div className="relative">
+                <div className="flex items-start gap-3.5">
+                  <span className="text-brand-300 grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 ring-1 ring-white/15">
+                    <ExclamationTriangleIcon
+                      className="h-5 w-5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold tracking-wide text-amber-300">
+                      গুরুত্বপূর্ণ নির্দেশনা
+                    </p>
+                    <h3 className="mt-0.5 text-xl font-extrabold">
+                      সতর্ক ও অবগত থাকুন
+                    </h3>
+                  </div>
+                </div>
+
+                <ul className="relative mt-5 space-y-3">
+                  {notices.map(([title, body], index) => (
+                    <li
+                      key={title}
+                      className="flex items-start gap-3.5 rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/10"
+                    >
+                      <span className="bg-brand-500/20 text-brand-300 ring-brand-400/30 grid h-9 w-9 shrink-0 place-items-center rounded-xl ring-1">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <div className="flex-1">
+                        <p className="text-sm font-bold text-white">{title}</p>
+                        <p className="text-ink-300 mt-1 text-sm leading-relaxed">
+                          {body}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="relative mt-6 border-t border-white/10 pt-4">
+                <Link
+                  to="/login"
+                  className="group/link text-brand-300 hover:text-brand-200 focus-visible:ring-brand-300 mt-6 inline-flex items-center gap-1.5 rounded-lg bg-white/5 px-4 py-2.5 text-sm font-semibold ring-1 ring-white/15 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:outline-none"
+                >
+                  Apply করুন
+                  <ArrowRightIcon
+                    className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
